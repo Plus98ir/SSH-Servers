@@ -18,6 +18,7 @@ _Updated 2026-12-14_ — history in journal/, decisions in docs/decisions/
 - Android: version comes from the CI run number (1.<run//10>), no manual count
 
 ## Later
+- Android text selection (Sadeq, 2026-12-14, for later): selecting is awkward — only long press + drag over the text (no handles to adjust the range), and with long text the copy comes after a noticeable delay. Ideas: selection handles / drag ends, select-all or 'select screen' button, faster copy (getText on big ranges, post-frame wait), maybe a full-screen text view to select from like Termux.
 - (optional, web app only) deploy `worker/ssh-auth.js` as Cloudflare Worker "ssh-servers-auth" (account Cartergloria168, zone corenetbase.com, route `corenetbase.com/ssh-auth/*`) — enables "Sign in with GitHub" on the web version
 
 ## Blocked
