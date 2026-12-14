@@ -10,6 +10,9 @@ Click a card → `ssh` opens straight in Windows Terminal. Also: split/tab multi
 - WebView2 data: `%LOCALAPPDATA%\SSHLauncher`
 - SSH keys / known_hosts: `%USERPROFILE%\.ssh` (id_ed25519, id_rsa fallback for old routers)
 
+## Project files
+CLAUDE.md (this) → TASKS.md (board) → journal/YYYY-MM.md (history, newest day on top) → memory/README.md (facts, keys.md). docs/spec, docs/design, docs/decisions = product notes; the rest of docs/ is the website (Pages source).
+
 ## Code map
 - `main.go` config (servers.json), JS bridge, window setup
 - `bind.go` every function the page calls (connect, openSplit/openTabs, trustHost, installKey, runMulti…)

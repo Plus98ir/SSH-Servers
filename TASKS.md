@@ -1,5 +1,5 @@
 # SSH Servers — TASKS.md
-_Updated 2026-11-17_
+_Updated 2026-12-14_ — history in journal/, decisions in docs/decisions/
 
 ## Now
 - Android 2026-11-17: JetBrains Mono + Windows terminal colors, 3 list views, side by side on wide screens (landscape/tablet), update from corenetbase.com (dl/android.json), version/build from CI run number.
