@@ -51,10 +51,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         _sec('${t('fontSize')}: ${faNum(st.fontSize.round())}'),
         Slider(
-          value: st.fontSize,
-          min: 9,
-          max: 20,
-          divisions: 11,
+          value: st.fontSize.clamp(8, 28),
+          min: 8,
+          max: 28,
+          divisions: 40,
           onChanged: (v) {
             st.setFont(v);
             setState(() {});

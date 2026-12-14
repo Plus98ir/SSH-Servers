@@ -1452,6 +1452,9 @@ function tmOpen(id){
   term.onData(d=>{ if(tab.state==='open') window.termInput(tid,d); else if(tab.state==='closed'&&d==='\r') tmConnect(tab,''); });
   term.onResize(({cols,rows})=>{ if(tab.state==='open') window.termResize(tid,cols,rows); });
   term.attachCustomKeyEventHandler(e=>tmKey(e,tab));
+  // OSC 52: a program on the server (Claude Code /copy, tmux, vim, mc…) puts text on the Windows clipboard
+  term.parser.registerOscHandler(52,d=>{ const b=d.slice(d.indexOf(';')+1).replace(/\s/g,''); if(!b||b==='?') return true;
+    try{ const s=new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))); if(s){ window.clipSet(s); toast(t('tmCopied'),'ok',1200); } }catch(e){} return true; });
   el.querySelector('.xt').addEventListener('contextmenu',e=>{ e.preventDefault(); tmRightClick(tab); });
   el.addEventListener('mousedown',()=>{ const i=TM.tabs.indexOf(tab); if(i!==TM.active) tmActivate(i,true); },true);
   el.querySelector('.ph .tx').onclick=e=>{ e.stopPropagation(); tmCloseTab(tab); };

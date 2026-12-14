@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -28,9 +30,51 @@ class _TerminalScreenState extends State<TerminalScreen> implements SessUI {
   DateTime _lastTap = DateTime(0);
   Offset _downAt = Offset.zero, _lastTapAt = Offset.zero;
 
+  /// two-finger pinch = text size (raw pointers, saved when the fingers lift)
+  final _ptrs = <int, Offset>{};
+  bool _pinched = false;
+  double _pinchDist = 0, _pinchFont = 13;
+  double? _liveFont;
+  double get _font => _liveFont ?? AppState.I.fontSize;
+  double _spread() {
+    final v = _ptrs.values.toList();
+    return (v[0] - v[1]).distance;
+  }
+
   /// double tap anywhere on the terminal = Tab (raw pointer events, so the terminal's own gestures keep working)
-  void _pointerDown(PointerDownEvent e) => _downAt = e.position;
+  void _pointerDown(PointerDownEvent e) {
+    _ptrs[e.pointer] = e.position;
+    if (_ptrs.length == 1) {
+      _downAt = e.position;
+      _pinched = false;
+    } else if (_ptrs.length == 2) {
+      _pinched = true;
+      _pinchDist = _spread();
+      _pinchFont = _font;
+      _tc.clearSelection();
+    }
+  }
+
+  void _pointerMove(PointerMoveEvent e) {
+    if (!_ptrs.containsKey(e.pointer)) return;
+    _ptrs[e.pointer] = e.position;
+    if (_ptrs.length != 2 || _pinchDist < 20) return;
+    final f = ((_pinchFont * _spread() / _pinchDist) * 2).round().clamp(16, 56) / 2; // 8..28, half steps
+    if (f != _font) setState(() => _liveFont = f);
+  }
+
+  void _pointerEnd(PointerEvent e) {
+    _ptrs.remove(e.pointer);
+    if (_ptrs.isEmpty && _liveFont != null) {
+      AppState.I.setFont(_liveFont!);
+      _liveFont = null;
+    }
+  }
+
   void _pointerUp(PointerUpEvent e) {
+    final was = _ptrs.length;
+    _pointerEnd(e);
+    if (_pinched || was > 1) return;
     if ((e.position - _downAt).distance > 18) return; // a drag, not a tap
     final now = DateTime.now();
     if (now.difference(_lastTap).inMilliseconds < 320 && (e.position - _lastTapAt).distance < 40) {
@@ -77,6 +121,8 @@ class _TerminalScreenState extends State<TerminalScreen> implements SessUI {
     s.addListener(_re);
     s.ctrl.addListener(_re);
     Sess.changes.addListener(_re);
+    _tc.addListener(_re); // selection on/off → Copy button
+    s.term.onPrivateOSC = _osc;
     if (AppState.I.keepAwake) WakelockPlus.enable();
     if (widget.fresh) WidgetsBinding.instance.addPostFrameCallback((_) => _connect());
   }
@@ -85,6 +131,7 @@ class _TerminalScreenState extends State<TerminalScreen> implements SessUI {
   void dispose() {
     s.removeListener(_re);
     s.ctrl.removeListener(_re);
+    _tc.removeListener(_re);
     Sess.changes.removeListener(_re);
     _otherFocus.dispose();
     WakelockPlus.disable();
@@ -97,6 +144,29 @@ class _TerminalScreenState extends State<TerminalScreen> implements SessUI {
   }
 
   Server get server => s.server;
+
+  /// OSC 52: a program on the server (Claude Code /copy, tmux, vim, mc…) puts text on the phone's clipboard
+  void _osc(String code, List<String> args) {
+    if (code != '52' || args.length < 2 || args.last == '?') return;
+    try {
+      final txt = utf8.decode(base64.decode(args.last.replaceAll(RegExp(r'\s'), '')), allowMalformed: true);
+      if (txt.isEmpty) return;
+      Clipboard.setData(ClipboardData(text: txt));
+      toast(t('copied'));
+    } catch (_) {}
+  }
+
+  /// copy the selected text (long press, then drag to grow it); trailing blanks of each line dropped
+  void _copySel() {
+    final sel = _tc.selection;
+    if (sel == null) return;
+    final txt = s.term.buffer.getText(sel).split('\n').map((l) => l.trimRight()).join('\n').trimRight();
+    _tc.clearSelection();
+    if (txt.isEmpty) return;
+    Clipboard.setData(ClipboardData(text: txt));
+    HapticFeedback.selectionClick();
+    toast(t('copied'));
+  }
 
   Future<void> _connect({String? password, bool askedPassword = false, bool install = false, bool remember = false}) async {
     s.term.write('\x1b[90m${t('connecting')} ${server.addr}\x1b[0m\r\n');
@@ -381,14 +451,16 @@ class _TerminalScreenState extends State<TerminalScreen> implements SessUI {
         ]),
       );
 
-  TerminalStyle get _style => TerminalStyle(fontSize: AppState.I.fontSize, fontFamily: 'JetBrainsMono', height: 1.2);
+  TerminalStyle get _style => TerminalStyle(fontSize: _font, fontFamily: 'JetBrainsMono', height: 1.2);
 
   Widget _pane() {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Listener(
         onPointerDown: _pointerDown,
+        onPointerMove: _pointerMove,
         onPointerUp: _pointerUp,
+        onPointerCancel: _pointerEnd,
         child: Stack(children: [
           Positioned.fill(
             child: TerminalView(
@@ -414,6 +486,31 @@ class _TerminalScreenState extends State<TerminalScreen> implements SessUI {
                 },
                 onPanUpdate: _onPan,
                 onTap: () => _focus.requestFocus(),
+              ),
+            ),
+          if (_tc.selection != null && !_gesture)
+            Positioned(
+              top: 8,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Material(
+                  color: cAccent,
+                  borderRadius: BorderRadius.circular(20),
+                  elevation: 4,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: _copySel,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        const Icon(Icons.copy_rounded, size: 18, color: Color(0xFF0B0E13)),
+                        const SizedBox(width: 8),
+                        Text(t('copy'), style: const TextStyle(fontSize: 14, color: Color(0xFF0B0E13), fontWeight: FontWeight.w700, fontFamily: 'Vazirmatn')),
+                      ]),
+                    ),
+                  ),
+                ),
               ),
             ),
           if (_gesture)

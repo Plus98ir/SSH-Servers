@@ -54,6 +54,7 @@ const _s = <String, List<String>>{
   'noPass': ['بدون رمز', 'No password'],
   'forgetPass': ['فراموش کردن پسورد ذخیره‌شده', 'Forget saved password'],
   'copied': ['کپی شد', 'Copied'],
+  'copy': ['کپی', 'Copy'],
   'paste': ['پیست', 'Paste'],
   // sync
   'sync': ['سینک', 'Sync'],
