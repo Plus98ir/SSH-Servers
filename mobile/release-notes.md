@@ -1,15 +1,11 @@
 **New in this version**
-- Terminal font: JetBrains Mono, clear and easy to read, with the same colors as the Windows app.
-- Three views for the server list: large tiles, small tiles and list (menu ⋮).
-- Side by side: turn the phone sideways (or use a tablet) with two or more sessions open, and two terminals show next to each other. Tap the other one to switch to it. The split button in the bottom bar turns it on or off.
-- Updates now come from corenetbase.com, so checking and downloading works without a VPN.
-- The version and build number show in the file name and in Settings.
+- Copy text: long press on the terminal and drag to select. When you lift your finger the text is copied (Settings → "Copy selected text automatically"). Turn it off to get a "Copy" button instead.
+- Pinch with two fingers to make the terminal text bigger or smaller. The size is saved.
+- Programs on the server that copy text (Claude Code `/copy`, tmux, vim…) now put it on the phone's clipboard.
 
 **تغییرات این نسخه**
-- فونت ترمینال: JetBrains Mono، خوانا و تمیز، با همون رنگ‌های نسخهٔ ویندوز.
-- سه حالت نمایش برای لیست سرورها: کاشی بزرگ، کاشی کوچک و لیست (منوی ⋮).
-- نمایش کنار هم: وقتی دو اتصال یا بیشتر بازه، گوشی رو افقی کن (یا روی تبلت) تا دو ترمینال کنار هم نشون داده بشن. برای رفتن به اون یکی، روش بزن. دکمهٔ «کنار هم» توی نوار پایین روشن یا خاموشش می‌کنه.
-- آپدیت حالا از corenetbase.com میاد، پس چک کردن و دانلود بدون VPN کار می‌کنه.
-- نسخه و شمارهٔ build توی اسم فایل و توی تنظیمات نشون داده می‌شه.
+- کپی متن: انگشتت رو روی ترمینال نگه دار و بکش تا متن انتخاب بشه. وقتی انگشتت رو برداری کپی می‌شه (تنظیمات ← «کپی خودکار متن انتخاب‌شده»). اگه خاموشش کنی، به جاش یه دکمهٔ «کپی» میاد.
+- با دو انگشت (باز و بسته کردن) متن ترمینال رو بزرگ یا کوچیک کن. اندازه ذخیره می‌شه.
+- برنامه‌هایی روی سرور که متن رو کپی می‌کنن (دستور `/copy` در Claude Code، tmux، vim و…) حالا متن رو توی کلیپ‌بورد گوشی می‌ذارن.
 
 Download SSH-Servers.apk (or the file with the version in its name; they are the same) and install it over the old version. Your servers and settings stay.
