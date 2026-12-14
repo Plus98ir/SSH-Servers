@@ -75,6 +75,13 @@ class _TerminalScreenState extends State<TerminalScreen> implements SessUI {
     final was = _ptrs.length;
     _pointerEnd(e);
     if (_pinched || was > 1) return;
+    // copy on select: the long-press selection is final once the finger lifts
+    if (AppState.I.copySel && _tc.selection != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _tc.selection != null) _copySel();
+      });
+      return;
+    }
     if ((e.position - _downAt).distance > 18) return; // a drag, not a tap
     final now = DateTime.now();
     if (now.difference(_lastTap).inMilliseconds < 320 && (e.position - _lastTapAt).distance < 40) {
@@ -488,7 +495,7 @@ class _TerminalScreenState extends State<TerminalScreen> implements SessUI {
                 onTap: () => _focus.requestFocus(),
               ),
             ),
-          if (_tc.selection != null && !_gesture)
+          if (_tc.selection != null && !_gesture && !AppState.I.copySel)
             Positioned(
               top: 8,
               left: 0,

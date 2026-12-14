@@ -94,6 +94,8 @@ const _s = <String, List<String>>{
   'settings': ['تنظیمات', 'Settings'],
   'language': ['زبان', 'Language'],
   'fontSize': ['اندازهٔ متن ترمینال', 'Terminal text size'],
+  'copySel': ['کپی خودکار متن انتخاب‌شده', 'Copy selected text automatically'],
+  'copySelSub': ['با نگه داشتن انگشت متن رو انتخاب کن؛ موقع برداشتن انگشت کپی می‌شه', 'Long press and drag to select; it is copied when you lift your finger'],
   'keepAwake': ['صفحه موقع اتصال خاموش نشه', 'Keep the screen on while connected'],
   'myKey': ['کلید عمومی این گوشی', 'This phone’s public key'],
   'copyKey': ['کپی کلید عمومی', 'Copy public key'],

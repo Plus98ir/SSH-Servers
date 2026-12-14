@@ -69,6 +69,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
           title: Text(t('keepAwake')),
           contentPadding: EdgeInsets.zero,
         ),
+        SwitchListTile(
+          value: st.copySel,
+          onChanged: (v) {
+            st.setCopySel(v);
+            setState(() {});
+          },
+          title: Text(t('copySel')),
+          subtitle: Text(t('copySelSub'), style: const TextStyle(color: cMuted, fontSize: 12)),
+          contentPadding: EdgeInsets.zero,
+        ),
         _sec(t('myKey')),
         Container(
           padding: const EdgeInsets.all(12),

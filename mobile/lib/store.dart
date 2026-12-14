@@ -27,6 +27,7 @@ class AppState extends ChangeNotifier {
   Map<String, String> hostKeys = {}; // host:port -> fingerprint
   double fontSize = 13;
   bool keepAwake = true;
+  bool copySel = true; // copy as soon as text is selected
   String view = 'tiles'; // tiles | compact | list
   bool get listView => view == 'list';
   bool split = true; // side by side terminals when the screen is wide (landscape / tablet)
@@ -48,6 +49,7 @@ class AppState extends ChangeNotifier {
     lastSync = _p.getInt('lastSync') ?? 0;
     fontSize = _p.getDouble('fontSize') ?? 13;
     keepAwake = _p.getBool('keepAwake') ?? true;
+    copySel = _p.getBool('copySel') ?? true;
     view = _p.getString('view') ?? ((_p.getBool('listView') ?? false) ? 'list' : 'tiles');
     if (!const ['tiles', 'compact', 'list'].contains(view)) view = 'tiles';
     split = _p.getBool('split') ?? true;
@@ -74,6 +76,12 @@ class AppState extends ChangeNotifier {
   void setFont(double v) {
     fontSize = v;
     _p.setDouble('fontSize', v);
+    notifyListeners();
+  }
+
+  void setCopySel(bool v) {
+    copySel = v;
+    _p.setBool('copySel', v);
     notifyListeners();
   }
 

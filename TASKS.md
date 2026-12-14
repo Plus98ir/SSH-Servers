@@ -2,7 +2,7 @@
 _Updated 2026-12-14_ — history in journal/, decisions in docs/decisions/
 
 ## Now
-- 2026-12-14 copy + pinch zoom fix (Windows: OSC 52; Android: Copy button on selection, pinch zoom, OSC 52) — built + tested, waiting for Sadeq's OK to release (Windows v1.2.2, Android build via android-v* tag).
+- 2026-12-14 copy + pinch zoom fix (Windows: OSC 52 + copy-on-select toggle, right-click paste; Android: copy on select (switch) / Copy button, pinch zoom, OSC 52) — built + tested, waiting for Sadeq's OK to release (Windows v1.2.2, Android build via android-v* tag).
 - Android 2026-11-17: JetBrains Mono + Windows terminal colors, 3 list views, side by side on wide screens (landscape/tablet), update from corenetbase.com (dl/android.json), version/build from CI run number.
 - Windows v1.2.0 released 2026-11-17: built-in terminal (tabs, side by side, JetBrains Mono, copy/paste, password fallback + key install); Windows Terminal stays as a footer option / right-click item.
 - Windows v1.1.2 released 2026-11-17: in-app update reads corenetbase.com/SSH-Servers/dl/windows.json + dl/SSH.Servers.exe (GitHub only as fallback); window resizable from any edge, size remembered per view (main / file manager) in servers.json `win`, double-click the title bar = automatic size again.

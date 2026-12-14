@@ -373,6 +373,7 @@ html[dir=rtl] .fr .nm,html[dir=rtl] .xf .xn,html[dir=rtl] .fmtitle span{text-ali
     <button class="btn ib" id="tmAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <span style="flex:1"></span>
     <button class="btn ib" id="tmSplit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg></button>
+    <button class="btn ib" id="tmCos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M4 13v-2M4 17v2a1 1 0 0 0 1 1h2M11 4h2M17 4h2a1 1 0 0 1 1 1v2"/><rect x="10" y="10" width="11" height="11" rx="2"/></svg></button>
     <div class="wctl"><button class="wmin" title="Minimize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="x wclose" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   </div>
   <div class="panes" id="tmPanes"></div>
@@ -447,7 +448,7 @@ const L={
   sameWindow:'اگه Terminal بازه، به‌صورت تب جدید باز بشه',autoClose:'بعد از اتصال، این پنجره بسته بشه',
   mEdit:'ویرایش',mKey:'ورود بدون رمز (نصب کلید)',mUp:'بیار جلوتر',mDown:'ببر عقب‌تر',mDel:'حذف',
   checking:'در حال بررسی…',down:'در دسترس نیست',ms:'{n} میلی‌ثانیه',noPass:'بدون رمز',noPassTip:'ورود بدون رمز فعاله',
-  newServer:'سرور جدید',tmBack:'برگشت به لیست سرورها',tmAdd:'باز کردن یه سرور دیگه',tmSplit:'نمایش کنار هم',tmConn:'در حال وصل شدن به «{n}»…',tmPassT:'رمز «{n}»',tmPassMsg:'ورود با کلید روی این سرور کار نکرد. رمزش رو بزن (فقط تا وقتی برنامه بازه توی حافظه می‌مونه).',tmEnded:'اتصال بسته شد',tmEnter:'برای وصل شدن دوباره Enter بزن',tmClose:'بستن تب',tmBtn:'ترمینال',tExt:'باز شدن توی ترمینال خود برنامه',mAltWT:'باز کردن در Windows Terminal',mAltApp:'باز کردن در ترمینال برنامه',tmQuit:'{n} اتصال ترمینال بازه. برنامه بسته بشه؟',quit:'بستن برنامه',tmCopied:'کپی شد',tmCancel:'کلید جدید قبول نشد',autoSize:'اندازهٔ پنجره برگشت به حالت خودکار',vTiles:'کاشی بزرگ',vCompact:'کاشی کوچک',vList:'لیست',empty:'هنوز سروری اضافه نکردی. روی «سرور جدید» بزن.',connecting:'در حال اتصال به «{n}»…',
+  newServer:'سرور جدید',tmBack:'برگشت به لیست سرورها',tmAdd:'باز کردن یه سرور دیگه',tmSplit:'نمایش کنار هم',tmCos:'کپی خودکار متن انتخاب‌شده (کلیک راست = پیست)',tmCosOn:'کپی خودکار روشن شد: انتخاب = کپی، کلیک راست = پیست',tmCosOff:'کپی خودکار خاموش شد: Ctrl+C یا کلیک راست = کپی',tmConn:'در حال وصل شدن به «{n}»…',tmPassT:'رمز «{n}»',tmPassMsg:'ورود با کلید روی این سرور کار نکرد. رمزش رو بزن (فقط تا وقتی برنامه بازه توی حافظه می‌مونه).',tmEnded:'اتصال بسته شد',tmEnter:'برای وصل شدن دوباره Enter بزن',tmClose:'بستن تب',tmBtn:'ترمینال',tExt:'باز شدن توی ترمینال خود برنامه',mAltWT:'باز کردن در Windows Terminal',mAltApp:'باز کردن در ترمینال برنامه',tmQuit:'{n} اتصال ترمینال بازه. برنامه بسته بشه؟',quit:'بستن برنامه',tmCopied:'کپی شد',tmCancel:'کلید جدید قبول نشد',autoSize:'اندازهٔ پنجره برگشت به حالت خودکار',vTiles:'کاشی بزرگ',vCompact:'کاشی کوچک',vList:'لیست',empty:'هنوز سروری اضافه نکردی. روی «سرور جدید» بزن.',connecting:'در حال اتصال به «{n}»…',
   editServer:'ویرایش سرور',name:'اسم',namePh:'مثلاً Germany',user:'یوزر',host:'آدرس (IP یا دامنه)',port:'پورت',
   passOpt:'رمز سرور (اختیاری)',passOptNote:'اگه بنویسی، یه بار برای نصب کلید SSH استفاده میشه تا دفعه‌های بعد رمز نخواد. خود رمز هیچ‌جا ذخیره نمیشه.',
   tabColor:'رنگ تب',add:'اضافه کن',save:'ذخیره',cancel:'لغو',added:'سرور اضافه شد',saved:'ذخیره شد',
@@ -485,7 +486,7 @@ const L={
   sameWindow:'Open as a new tab if Terminal is already open',autoClose:'Close this window after connecting',
   mEdit:'Edit',mKey:'Passwordless login (install key)',mUp:'Move earlier',mDown:'Move later',mDel:'Delete',
   checking:'Checking…',down:'Unreachable',ms:'{n} ms',noPass:'No password',noPassTip:'Passwordless login is set up',
-  newServer:'New server',tmBack:'Back to the server list',tmAdd:'Open another server',tmSplit:'Side by side',tmConn:'Connecting to “{n}”…',tmPassT:'Password for “{n}”',tmPassMsg:'Key login didn’t work on this server. Enter its password (kept in memory only while the app is open).',tmEnded:'Session ended',tmEnter:'press Enter to reconnect',tmClose:'Close tab',tmBtn:'Terminal',tExt:'Open in the built-in terminal',mAltWT:'Open in Windows Terminal',mAltApp:'Open in the built-in terminal',tmQuit:'{n} terminal sessions are open. Close the app?',quit:'Close the app',tmCopied:'Copied',tmCancel:'The new host key wasn’t accepted',autoSize:'Window size is automatic again',vTiles:'Large tiles',vCompact:'Small tiles',vList:'List',empty:'No servers yet. Click “New server” to add one.',connecting:'Connecting to “{n}”…',
+  newServer:'New server',tmBack:'Back to the server list',tmAdd:'Open another server',tmSplit:'Side by side',tmCos:'Copy selected text automatically (right-click = paste)',tmCosOn:'Copy on select is on: select = copy, right-click = paste',tmCosOff:'Copy on select is off: Ctrl+C or right-click = copy',tmConn:'Connecting to “{n}”…',tmPassT:'Password for “{n}”',tmPassMsg:'Key login didn’t work on this server. Enter its password (kept in memory only while the app is open).',tmEnded:'Session ended',tmEnter:'press Enter to reconnect',tmClose:'Close tab',tmBtn:'Terminal',tExt:'Open in the built-in terminal',mAltWT:'Open in Windows Terminal',mAltApp:'Open in the built-in terminal',tmQuit:'{n} terminal sessions are open. Close the app?',quit:'Close the app',tmCopied:'Copied',tmCancel:'The new host key wasn’t accepted',autoSize:'Window size is automatic again',vTiles:'Large tiles',vCompact:'Small tiles',vList:'List',empty:'No servers yet. Click “New server” to add one.',connecting:'Connecting to “{n}”…',
   editServer:'Edit server',name:'Name',namePh:'e.g. Germany',user:'User',host:'Address (IP or domain)',port:'Port',
   passOpt:'Server password (optional)',passOptNote:'If you enter it, it is used once to install an SSH key so you won’t need a password next time. The password itself is never saved.',
   tabColor:'Tab color',add:'Add',save:'Save',cancel:'Cancel',added:'Server added',saved:'Saved',
@@ -1427,6 +1428,7 @@ window.onToast=(m,k)=>toast(m,k||'',k==='err'?5000:3000);
 
 // ---------- built-in terminal (xterm.js): one SSH shell per tab, tabs or side by side
 const TM={tabs:[],active:-1,split:false,seq:0,shown:false,byTid:{}};
+let tmCos=true; try{ if(P.get('copySel')==='0') tmCos=false; }catch(e){}
 let tmFont=14; try{ const f=+P.get('tmFont'); if(f>=9&&f<=28) tmFont=f; }catch(e){}
 const TM_THEME={background:'#0b0e13',foreground:'#d8dee9',cursor:'#22c38e',cursorAccent:'#0b0e13',selectionBackground:'rgba(34,195,142,.30)',
   black:'#1c212b',red:'#ff6b7a',green:'#3ddc97',yellow:'#f5c46b',blue:'#5aa9ff',magenta:'#c792ea',cyan:'#4fd1c5',white:'#d8dee9',
@@ -1456,6 +1458,7 @@ function tmOpen(id){
   term.parser.registerOscHandler(52,d=>{ const b=d.slice(d.indexOf(';')+1).replace(/\s/g,''); if(!b||b==='?') return true;
     try{ const s=new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))); if(s){ window.clipSet(s); toast(t('tmCopied'),'ok',1200); } }catch(e){} return true; });
   el.querySelector('.xt').addEventListener('contextmenu',e=>{ e.preventDefault(); tmRightClick(tab); });
+  term.onSelectionChange(()=>{ if(!term.hasSelection()) tab.lastCopy=''; });
   el.addEventListener('mousedown',()=>{ const i=TM.tabs.indexOf(tab); if(i!==TM.active) tmActivate(i,true); },true);
   el.querySelector('.ph .tx').onclick=e=>{ e.stopPropagation(); tmCloseTab(tab); };
   let rq=0; new ResizeObserver(()=>{ if(!rq) rq=requestAnimationFrame(()=>{ rq=0; tmFit(tab); }); }).observe(el.querySelector('.xt'));
@@ -1501,7 +1504,11 @@ window.onTermState=(tid,state,msg)=>{
 };
 function tmCopy(tab){ const s=tab.term.getSelection(); if(!s) return false; window.clipSet(s); tab.term.clearSelection(); toast(t('tmCopied'),'ok',1200); return true; }
 async function tmPaste(tab){ if(tab.state!=='open') return; let s=''; try{ s=await window.clipGet(); }catch(e){} if(s) tab.term.paste(s); tab.term.focus(); }
-function tmRightClick(tab){ if(!tmCopy(tab)) tmPaste(tab); } // like Windows Terminal: copy the selection, else paste
+// copy on select ON: right-click always pastes; OFF: copy the selection, else paste (like Windows Terminal)
+function tmRightClick(tab){ if(tmCos){ tab.term.clearSelection(); tmPaste(tab); } else if(!tmCopy(tab)) tmPaste(tab); }
+function tmAutoCopy(tab){ const s=tab.term.getSelection(); if(!s||s===tab.lastCopy) return; tab.lastCopy=s; window.clipSet(s); toast(t('tmCopied'),'ok',1000); }
+// the selection is final on mouse up (also when the drag ends outside the terminal); xterm updates it first, so wait a tick
+window.addEventListener('mouseup',e=>{ if(e.button!==0||!tmCos||!TM.shown) return; setTimeout(()=>{ const x=TM.tabs.find(x=>x.term.hasSelection()); if(x) tmAutoCopy(x); },0); });
 function tmZoom(d){
   tmFont=d===0?14:Math.max(9,Math.min(28,tmFont+d)); try{ P.set('tmFont',tmFont); }catch(e){}
   TM.tabs.forEach(x=>{ x.term.options.fontSize=tmFont; tmFit(x); });
@@ -1547,7 +1554,7 @@ function tmCloseTab(tab){
 }
 function tmShow(){ if(TM.shown) return; TM.shown=true; $('#tm').classList.add('show'); $('#menu').classList.remove('show'); lastFit=''; fit(); tmTips(); tmBadge(); }
 function tmHide(){ TM.shown=false; $('#tm').classList.remove('show'); $('#tmPick').classList.remove('show'); lastFit=''; tmBadge(); load(); }
-function tmTips(){ $('#tmBack').title=t('tmBack'); $('#tmAdd').title=t('tmAdd')+' (Ctrl+Shift+T)'; $('#tmSplit').title=t('tmSplit'); }
+function tmTips(){ $('#tmBack').title=t('tmBack'); $('#tmAdd').title=t('tmAdd')+' (Ctrl+Shift+T)'; $('#tmSplit').title=t('tmSplit'); $('#tmCos').title=t('tmCos'); $('#tmCos').classList.toggle('on',tmCos); }
 function tmPick(btn){
   const m=$('#tmPick');
   m.innerHTML=st.servers.map(s=>`<button data-id="${esc(s.id)}"><span class="dot" style="background:${s.color||'#495057'}"></span><span>${esc(s.name)}</span><span class="pa">${esc(s.host)}</span></button>`).join('');
@@ -1557,6 +1564,7 @@ function tmPick(btn){
 $('#tmPick').onclick=e=>{ const b=e.target.closest('button[data-id]'); if(!b) return; $('#tmPick').classList.remove('show'); tmOpen(b.dataset.id); };
 $('#tmAdd').onclick=e=>{ e.stopPropagation(); const m=$('#tmPick'); if(m.classList.contains('show')) m.classList.remove('show'); else tmPick(e.currentTarget); };
 document.addEventListener('click',e=>{ if(!e.target.closest('#tmPick,#tmAdd')) $('#tmPick').classList.remove('show'); });
+$('#tmCos').onclick=()=>{ tmCos=!tmCos; try{ P.set('copySel',tmCos?'1':'0'); }catch(e){} tmTips(); toast(t(tmCos?'tmCosOn':'tmCosOff'),'ok',2500); const x=tmTab(); x&&x.term.focus(); };
 $('#tmSplit').onclick=()=>{ TM.split=!TM.split; tmLayout(); const x=tmTab(); x&&x.term.focus(); };
 $('#tmBack').onclick=()=>tmHide();
 $('#tmBtn').onclick=()=>{ if(!TM.tabs.length) return; tmShow(); tmActivate(Math.max(0,TM.active)); };
