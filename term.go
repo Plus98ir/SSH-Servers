@@ -219,6 +219,9 @@ func bindTerm() {
 		if pass == "" {
 			pass = termPass[id]
 		}
+		if pass == "" {
+			pass = s.Pass
+		}
 		termMu.Unlock()
 		go func() {
 			err := termStart(t, s, pass, cols, rows)
@@ -234,6 +237,13 @@ func bindTerm() {
 					termMu.Lock()
 					termPass[id] = pass
 					termMu.Unlock()
+					if pass != s.Pass {
+						update(id, func(p *server) {
+							p.Pass = pass
+							p.U = nowMs()
+						})
+						go syncSoon()
+					}
 				}
 				js("onTermState", tid, "open", "")
 				if pass != "" && saveKey {

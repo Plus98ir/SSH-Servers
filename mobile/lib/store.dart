@@ -11,6 +11,16 @@ import 'sync.dart';
 
 const colors = ['#C00000', '#E8590C', '#F2B705', '#008000', '#12B886', '#1C7ED6', '#7048E8', '#D6336C', '#495057'];
 
+const defaultTermKeys = <String>['esc', 'tab', 'ctrl', 'ctrlc', 'left', 'up', 'down', 'right', 'enter', 'paste'];
+
+const defaultSnippets = <Map<String, String>>[
+  {'n': 'uptime', 'c': 'uptime'},
+  {'n': 'df -h', 'c': 'df -h'},
+  {'n': 'free -h', 'c': 'free -h'},
+  {'n': 'docker ps', 'c': 'docker ps'},
+  {'n': 'htop', 'c': 'htop'},
+];
+
 class AppState extends ChangeNotifier {
   static final AppState I = AppState._();
   AppState._();
@@ -31,6 +41,9 @@ class AppState extends ChangeNotifier {
   String view = 'tiles'; // tiles | compact | list
   bool get listView => view == 'list';
   bool split = true; // side by side terminals when the screen is wide (landscape / tablet)
+  bool dockCollapsed = false; // terminal extra-keys dock collapsed
+  List<String> termKeys = List<String>.from(defaultTermKeys);
+  List<Map<String, String>> snippets = defaultSnippets.map((e) => Map<String, String>.from(e)).toList();
 
   /// shown as a toast by the UI
   final messages = StreamController<(String, bool)>.broadcast();
@@ -53,6 +66,16 @@ class AppState extends ChangeNotifier {
     view = _p.getString('view') ?? ((_p.getBool('listView') ?? false) ? 'list' : 'tiles');
     if (!const ['tiles', 'compact', 'list'].contains(view)) view = 'tiles';
     split = _p.getBool('split') ?? true;
+    dockCollapsed = _p.getBool('dockCollapsed') ?? false;
+    final tk = _p.getStringList('termKeys');
+    if (tk != null && tk.isNotEmpty) termKeys = List<String>.from(tk);
+    final sn = _p.getString('snippets');
+    if (sn != null) {
+      try {
+        final raw = jsonDecode(sn) as List;
+        snippets = [for (final x in raw) {'n': '${(x as Map)['n'] ?? ''}', 'c': '${x['c'] ?? ''}'}];
+      } catch (_) {}
+    }
     final s = await _sec.read(key: 'sync');
     if (s != null) sync = SyncCfg.fromJson(jsonDecode(s) as Map<String, dynamic>);
     Timer.periodic(const Duration(minutes: 1), (_) {
@@ -103,6 +126,24 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setDockCollapsed(bool v) {
+    dockCollapsed = v;
+    _p.setBool('dockCollapsed', v);
+    notifyListeners();
+  }
+
+  void setTermKeys(List<String> keys) {
+    termKeys = List<String>.from(keys);
+    _p.setStringList('termKeys', termKeys);
+    notifyListeners();
+  }
+
+  void setSnippets(List<Map<String, String>> list) {
+    snippets = list.map((e) => Map<String, String>.from(e)).toList();
+    _p.setString('snippets', jsonEncode(snippets));
+    notifyListeners();
+  }
+
   void _saveDoc() => _p.setString('doc', jsonEncode(doc.toJson()));
 
   // ---------------------------------------------------------------- edits (every edit is stamped; newest wins everywhere)
@@ -113,7 +154,9 @@ class AppState extends ChangeNotifier {
     final i = doc.servers.indexWhere((x) => x.id == s.id);
     if (i >= 0) {
       final old = doc.servers[i];
-      if (old.host != s.host || old.user != s.user || old.port != s.port) setKeyOK(s.id, false);
+      final same = old.host == s.host && old.user == s.user && old.port == s.port;
+      if (!same) setKeyOK(s.id, false);
+      if (s.pass.isEmpty && same && old.pass.isNotEmpty) s.pass = old.pass;
       doc.servers[i] = s;
     } else {
       doc.servers.add(s);
@@ -158,7 +201,15 @@ class AppState extends ChangeNotifier {
 
   Future<String?> password(String id) => _sec.read(key: 'pw.$id');
   Future<void> savePassword(String id, String pw) => _sec.write(key: 'pw.$id', value: pw);
-  Future<void> forgetPassword(String id) => _sec.delete(key: 'pw.$id');
+  Future<void> forgetPassword(String id) async {
+    await _sec.delete(key: 'pw.$id');
+    final i = doc.servers.indexWhere((x) => x.id == id);
+    if (i >= 0 && doc.servers[i].pass.isNotEmpty) {
+      doc.servers[i].pass = '';
+      doc.servers[i].u = _now;
+      _changed();
+    }
+  }
   Future<String?> secret(String k) => _sec.read(key: k);
   Future<void> setSecret(String k, String v) => _sec.write(key: k, value: v);
 

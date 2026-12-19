@@ -45,7 +45,7 @@
     const del = {}; keys.forEach(k => del[k] = d.deleted[k]);
     return JSON.stringify({
       v: 1,
-      servers: (d.servers || []).map(s => ({ id: s.id, name: s.name, user: s.user, host: s.host, port: s.port, color: s.color, legacy: !!s.legacy, u: s.u || 0 })),
+      servers: (d.servers || []).map(s => ({ id: s.id, name: s.name, user: s.user, host: s.host, port: s.port, color: s.color, legacy: !!s.legacy, pass: s.pass || '', u: s.u || 0 })),
       deleted: del, orderU: d.orderU || 0,
     });
   }

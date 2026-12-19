@@ -51,6 +51,7 @@ type syncSrv struct {
 	Port   int    `json:"port"`
 	Color  string `json:"color"`
 	Legacy bool   `json:"legacy,omitempty"`
+	Pass   string `json:"pass,omitempty"`
 	U      int64  `json:"u"`
 }
 
@@ -87,7 +88,7 @@ func localDoc() syncDoc { // call with mu held
 		d.Deleted[k] = v
 	}
 	for _, s := range cfg.Servers {
-		d.Servers = append(d.Servers, syncSrv{s.ID, s.Name, s.User, s.Host, s.Port, s.Color, s.Legacy, s.U})
+		d.Servers = append(d.Servers, syncSrv{s.ID, s.Name, s.User, s.Host, s.Port, s.Color, s.Legacy, s.Pass, s.U})
 	}
 	return d
 }
@@ -157,7 +158,7 @@ func applyDoc(d syncDoc) {
 	}
 	list := make([]server, 0, len(d.Servers))
 	for _, r := range d.Servers {
-		s := server{ID: r.ID, Name: r.Name, User: r.User, Host: r.Host, Port: r.Port, Color: r.Color, Legacy: r.Legacy, U: r.U}
+		s := server{ID: r.ID, Name: r.Name, User: r.User, Host: r.Host, Port: r.Port, Color: r.Color, Legacy: r.Legacy, Pass: r.Pass, U: r.U}
 		if o, ok := old[r.ID]; ok {
 			s.AutoTrust = o.AutoTrust
 			s.KeyOK = o.KeyOK && o.Host == s.Host && o.User == s.User && o.Port == s.Port

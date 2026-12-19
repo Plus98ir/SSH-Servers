@@ -61,6 +61,7 @@ type server struct {
 	KeyOK     bool   `json:"keyOK"`
 	Legacy    bool   `json:"legacy,omitempty"`    // router/modem: allow old ssh-rsa & kex in the ssh client
 	AutoTrust bool   `json:"autoTrust,omitempty"` // accept a changed host key (rebuilt server) without asking
+	Pass      string `json:"pass,omitempty"`      // optional server password (AES-GCM encrypted in sync gist)
 	U         int64  `json:"u,omitempty"`         // last edit (ms), for sync
 }
 

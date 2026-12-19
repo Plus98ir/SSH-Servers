@@ -1,7 +1,8 @@
 # SSH Servers — TASKS.md
-_Updated 2026-12-14_ — history in journal/, decisions in docs/decisions/
+_Updated 2026-12-19_ — history in journal/, decisions in docs/decisions/
 
 ## Now
+- 2026-12-19 Android terminal UX/UI overhaul + encrypted password sync (PC ↔ Android): OLED `#000000` canvas, ultra-slim top bar, collapsible bottom dock (`⌄`/`⌃`) with Trackpad + native Android Keyboard toggle + Snippets, 34 customizable compact keycaps (with sticky Alt & hold-to-repeat), 2s centered Trackpad toast, native Android text selection overlay (with handles), auto-close back to server list on `exit`, and AES-GCM encrypted `pass` sync across Windows/Android/Web. Tested on Sadeq's A55 (not released/tagged yet).
 - 2026-12-14 released Windows v1.2.2 + Android: copy on select (toggle; Windows right-click = paste), OSC 52 copy, Android pinch zoom + Copy button.
 - Android 2026-11-17: JetBrains Mono + Windows terminal colors, 3 list views, side by side on wide screens (landscape/tablet), update from corenetbase.com (dl/android.json), version/build from CI run number.
 - Windows v1.2.0 released 2026-11-17: built-in terminal (tabs, side by side, JetBrains Mono, copy/paste, password fallback + key install); Windows Terminal stays as a footer option / right-click item.
@@ -18,7 +19,6 @@ _Updated 2026-12-14_ — history in journal/, decisions in docs/decisions/
 - Android: version comes from the CI run number (1.<run//10>), no manual count
 
 ## Later
-- Android text selection (Sadeq, 2026-12-14, for later): selecting is awkward — only long press + drag over the text (no handles to adjust the range), and with long text the copy comes after a noticeable delay. Ideas: selection handles / drag ends, select-all or 'select screen' button, faster copy (getText on big ranges, post-frame wait), maybe a full-screen text view to select from like Termux.
 - (optional, web app only) deploy `worker/ssh-auth.js` as Cloudflare Worker "ssh-servers-auth" (account Cartergloria168, zone corenetbase.com, route `corenetbase.com/ssh-auth/*`) — enables "Sign in with GitHub" on the web version
 
 ## Blocked

@@ -669,6 +669,9 @@ func bindFiles() {
 		if !ok {
 			return errors.New(tr("سرور پیدا نشد", "Server not found"))
 		}
+		if pass == "" {
+			pass = s.Pass
+		}
 		go func() {
 			fmMu.Lock()
 			f := fmSessions[id]
@@ -692,6 +695,13 @@ func bindFiles() {
 			switch {
 			case err == nil:
 				js("onFsOpen", id, map[string]string{"home": home}, "")
+				if pass != "" && pass != s.Pass {
+					update(id, func(p *server) {
+						p.Pass = pass
+						p.U = nowMs()
+					})
+					go syncSoon()
+				}
 				if pass != "" && saveKey {
 					go func() {
 						legacy, err := installKey(s, pass)

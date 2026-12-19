@@ -108,9 +108,11 @@ class Sess extends ChangeNotifier {
   SSHSession? _shell;
   SessState state = SessState.connecting;
 
-  /// sticky Ctrl from the key bar: applies to the next typed key
+  /// sticky Ctrl / Alt from the key bar: applies to the next typed key
   final ctrl = ValueNotifier<bool>(false);
+  final alt = ValueNotifier<bool>(false);
   String error = '';
+  bool exitedCleanly = false;
 
   Sess(this.server);
 
@@ -121,10 +123,11 @@ class Sess extends ChangeNotifier {
   Future<void> connect(SessUI ui, {String? password}) async {
     state = SessState.connecting;
     error = '';
+    exitedCleanly = false;
     notifyListeners();
     final st = AppState.I;
     final key = await DeviceKey.get();
-    password ??= await st.password(server.id);
+    password ??= server.pass.isNotEmpty ? server.pass : await st.password(server.id);
     final hp = '${server.host}:${server.port}';
     SSHClient? client;
     try {
@@ -169,6 +172,9 @@ class Sess extends ChangeNotifier {
         if (data == ' ' || data == '2') data = '\x00';
         if (data == '[') data = '\x1b';
         ctrl.value = false;
+      } else if (alt.value && data.length == 1) {
+        data = '\x1b$data';
+        alt.value = false;
       }
       shell.write(Uint8List.fromList(utf8.encode(data)));
     };
@@ -176,6 +182,7 @@ class Sess extends ChangeNotifier {
     shell.stdout.cast<List<int>>().transform(const Utf8Decoder(allowMalformed: true)).listen(term.write);
     shell.stderr.cast<List<int>>().transform(const Utf8Decoder(allowMalformed: true)).listen(term.write);
     shell.done.whenComplete(() {
+      if (state == SessState.connected) exitedCleanly = true;
       state = SessState.closed;
       notifyListeners();
       changes.value++;

@@ -310,6 +310,9 @@ func bindAll(hwnd uintptr) {
 				same := old.Host == in.Host && old.User == in.User && old.Port == in.Port
 				in.KeyOK = old.KeyOK && same
 				in.Legacy = old.Legacy && same
+				if in.Pass == "" && same {
+					in.Pass = old.Pass
+				}
 				in.U = nowMs()
 				*old = in
 				go syncSoon() // not defer: it locks mu, which is still held here
@@ -383,6 +386,11 @@ func bindAll(hwnd uintptr) {
 					p.KeyOK = true
 					if legacy {
 						p.Legacy = true
+					}
+					if password != "" && p.Pass != password {
+						p.Pass = password
+						p.U = nowMs()
+						go syncSoon()
 					}
 				})
 				js("onKey", id, true, "")

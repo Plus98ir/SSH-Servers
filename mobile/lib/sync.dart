@@ -13,11 +13,11 @@ const githubClientId = 'Ov23lixhLgGnIlMRameI';
 const tombLife = Duration(days: 180);
 
 class Server {
-  String id, name, user, host, color;
+  String id, name, user, host, color, pass;
   int port;
   bool legacy;
   int u;
-  Server({required this.id, required this.name, required this.user, required this.host, this.port = 22, this.color = '#495057', this.legacy = false, this.u = 0});
+  Server({required this.id, required this.name, required this.user, required this.host, this.port = 22, this.color = '#495057', this.legacy = false, this.pass = '', this.u = 0});
 
   factory Server.fromJson(Map<String, dynamic> j) => Server(
         id: '${j['id'] ?? ''}',
@@ -27,12 +27,14 @@ class Server {
         port: (j['port'] is num) ? (j['port'] as num).toInt() : int.tryParse('${j['port']}') ?? 22,
         color: '${j['color'] ?? '#495057'}',
         legacy: j['legacy'] == true,
+        pass: '${j['pass'] ?? ''}',
         u: (j['u'] is num) ? (j['u'] as num).toInt() : 0,
       );
 
   Map<String, dynamic> toJson() => {
         'id': id, 'name': name, 'user': user, 'host': host, 'port': port, 'color': color,
         if (legacy) 'legacy': true,
+        if (pass.isNotEmpty) 'pass': pass,
         'u': u,
       };
 
@@ -65,7 +67,7 @@ class SyncDoc {
   String canon() {
     final keys = deleted.keys.toList()..sort();
     return jsonEncode({
-      'servers': servers.map((s) => [s.id, s.name, s.user, s.host, s.port, s.color, s.legacy, s.u]).toList(),
+      'servers': servers.map((s) => [s.id, s.name, s.user, s.host, s.port, s.color, s.legacy, s.pass, s.u]).toList(),
       'deleted': [for (final k in keys) [k, deleted[k]]],
       'orderU': orderU,
     });
