@@ -15,7 +15,7 @@ _Updated 2026-12-19_ — history in journal/, decisions in docs/decisions/
 - Next version upgrade (after 5 builds): bump `appVersion` (update.go) / `version:` (mobile/pubspec.yaml, build number must grow), tag `v*` (Windows) or `android-v*` (Android), update the APK link in README.md / README.fa.md
 
 ## Version count (5 builds = one upgrade)
-- Windows: 2/5 since v1.2.0 (2026-11-17) — v1.2.2 (2026-12-14): copy on select, OSC 52; — v1.2.1: page settings (view, terminal font, file sort, command history) saved in servers.json `prefs` instead of localStorage, which is lost on restart
+- Windows: 3/5 since v1.2.0 (2026-11-17) — v1.2.3 (2026-12-19): encrypted password sync (PC ↔ Android); — v1.2.2 (2026-12-14): copy on select, OSC 52; — v1.2.1: page settings (view, terminal font, file sort, command history) saved in servers.json `prefs` instead of localStorage, which is lost on restart
 - Android: version comes from the CI run number (1.<run//10>), no manual count
 
 ## Later
